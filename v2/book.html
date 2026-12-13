@@ -593,6 +593,7 @@
   ::-webkit-scrollbar-thumb { background: var(--border); }
   ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
   .nav-links a.active { color: var(--accent); }
+  @media (max-width: 400px) { .nav-links li:nth-child(3) { display: list-item; } .nav-links { gap: 12px; } .nav-links a { font-size: 9px; letter-spacing: 0.06em; } .nav-links a.nav-cta { padding: 6px 10px; } }
   main.sub { padding-top: 56px; }
   .feat-sec, .tease-sec { padding: 90px 48px; }
   .feat { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; max-width: 1100px; margin: 0 auto 36px; }
@@ -709,7 +710,6 @@
 
 <div class="toast" id="toast">Message sent — I'll be in touch soon ✦</div>
 
-<script>
 <script>
   // Lightbox — pulls the full image out of each tile's background
   const lightbox  = document.getElementById('lightbox');
@@ -968,7 +968,6 @@
     submitBtn.disabled = false;
     submitBtn.textContent = 'Send Inquiry →';
   });
-</script>
 (function(){var s=new URLSearchParams(location.search).get('s'),el=document.getElementById('st');if(s&&el)el.value=s;})();
 </script>
 <script>
