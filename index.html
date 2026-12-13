@@ -1063,10 +1063,25 @@
     if (img && !img.complete) img.addEventListener('load', schedLayout, { once: true });
   });
   window.addEventListener('load', schedLayout);
-  let resizeTimer;
+  let resizeTimer, lastW = window.innerWidth;
   window.addEventListener('resize', () => {
+    if (window.innerWidth === lastW) return; // ignore mobile address-bar height changes
+    lastW = window.innerWidth;
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(layoutGrid, 120);
+    resizeTimer = setTimeout(stableLayout, 120);
+  });
+
+  // Nav links: jump reliably even while lazy images shift the page
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const t = id ? document.getElementById(id) : null;
+      if (!t) return;
+      e.preventDefault();
+      const go = () => window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 64, behavior: 'auto' });
+      go(); setTimeout(go, 150); setTimeout(go, 500);
+      history.replaceState(null, '', '#' + id);
+    });
   });
 
   // Filter
